@@ -120,7 +120,7 @@ local function updateItemSlots(self, ...)
     for i = 1, bagSize do
         local itemButton = self:AcquireNewItemButton();
         local slotID = bagSize - i + 1;
-        itemButton:Initialize(Enum.BagIndex.ReagentBag, slotID);
+        itemButton:Initialize(self, Enum.BagIndex.ReagentBag, slotID);
     end
 end;
 hooksecurefunc(ContainerFrameCombinedBags, "UpdateItemSlots", updateItemSlots)

@@ -2,6 +2,10 @@
 
 This file tracks completed user-facing work.
 
+- [Bugfix] 2026-12-06 - Fixed an error when opening bags with a reagent bag equipped after the game update.
+
+## 12.1.5-4.3 - 2026-10-14
+
 - [Tweak] 2026-10-11 - Matched the MyBags settings entry colours to the addon title while preserving alphabetical sorting.
 
 - [New] 2026-10-11 - Added a maximum-scale option to limit bag, bank, and Warbank growth while preserving automatic shrinking.
