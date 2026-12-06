@@ -115,12 +115,26 @@ and has to be hooked as otherwise when player is in combat and opens the bags fo
 the first time the path gets tainted and it is no longer possible to use items like
 potions during combat
 ]]
+-- Since 12.1.7 OnClick reads isExtended before reaching UseContainerItem.
+-- Custom bag enumeration and reagent initialization can taint its writes.
+-- Reapply the calculated value through Blizzard's setter in a secure context.
+local function setItemButtonExtendedSecurely(itemButton, isExtended)
+    securecallfunction(ContainerFrameItemButtonMixin.SetIsExtended, itemButton, isExtended);
+end
+
 local function updateItemSlots(self, ...)
     local bagSize = ContainerFrame_GetContainerNumSlots(Enum.BagIndex.ReagentBag);
     for i = 1, bagSize do
         local itemButton = self:AcquireNewItemButton();
         local slotID = bagSize - i + 1;
         itemButton:Initialize(self, Enum.BagIndex.ReagentBag, slotID);
+    end
+    for _, itemButton in ipairs(self.Items) do
+        if not itemButton.myBagsExtendedStateHooked then
+            hooksecurefunc(itemButton, "SetIsExtended", setItemButtonExtendedSecurely);
+            itemButton.myBagsExtendedStateHooked = true;
+        end
+        setItemButtonExtendedSecurely(itemButton, itemButton:IsExtended());
     end
 end;
 hooksecurefunc(ContainerFrameCombinedBags, "UpdateItemSlots", updateItemSlots)

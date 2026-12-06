@@ -2,4 +2,4 @@
 
 ## Bug fixes
 
-- Fixed an error when opening bags with a reagent bag equipped after the game update.
+- Fixed bag items being blocked from use after the 12.1.7 game update.

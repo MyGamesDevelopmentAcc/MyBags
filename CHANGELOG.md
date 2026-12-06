@@ -2,6 +2,10 @@
 
 This file tracks completed user-facing work.
 
+- [Bugfix] 2026-12-06 - Fixed bag items being blocked from use after the 12.1.7 game update.
+
+## 12.1.7.-4.3 - 2026-12-06
+
 - [Bugfix] 2026-12-06 - Fixed an error when opening bags with a reagent bag equipped after the game update.
 
 ## 12.1.5-4.3 - 2026-10-14

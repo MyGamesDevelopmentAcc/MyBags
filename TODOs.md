@@ -40,7 +40,7 @@ This file is the live backlog for MyBags. Keep it concise and outcome-focused.
 
 ## Done
 
-- 2026-12-06 - Fixed reagent-bag compatibility after the game update.
+- 2026-12-06 - Restored bag opening and item-use compatibility after the 12.1.7 game update.
 - 2026-10-11 - Added a maximum-scale option to limit bag, bank, and Warbank size.
 - 2026-10-11 - Added item insertion previews and matching before/after or category-end placement across bags, bank, and Warbank.
 - 2026-10-11 - Unified category presentation across bags, bank, and Warbank to reduce duplicated maintenance and align edit-mode exits and category drop targeting.
